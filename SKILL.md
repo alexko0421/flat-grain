@@ -40,7 +40,7 @@ One {base colour, e.g. "deep green base colour (#2F6B4F)" | "cobalt blue base co
 Five small, simple, out-of-scale illustrations sit in the open blocks between the roads, each covering at most about a tenth of the map, with plenty of empty base colour around each one: {five things from this place, e.g. one building, one vehicle, one food or drink, one person doing something, one local object}. People are flat shapes with minimal faces.
 Flat colour shapes, no gradients, almost no outlines, only a few thin dark details. Limited palette: {base colour}, its lighter tint, {two accents, e.g. "terracotta red, mustard yellow"}, cream, dark navy.
 Fine risograph screen-print grain and speckle over the whole image.
-Text, hand-lettered in cream with rounded letters: the title "{PLACE IN CAPITALS}" in bold capitals with a thin underline at the top left; Map labels are small and each is written along a road, inside the road itself, following its direction: the road line stops on both sides of the label so the words sit in a gap in the road, with a small dot just before the words. The labels: {5 or 6 real street, station or place names, each in quotes}{; a landmark's name goes on the road next to its illustration}. No other text.
+Text, hand-lettered in cream with rounded letters: the title "{PLACE IN CAPITALS}" in bold capitals with a thin underline at the top left. Map labels are small and each is written along a road, inside the road itself, following its direction: the road line stops on both sides of the label so the words sit in a gap in the road, with a small dot just before the words. The labels: {5 or 6 real street, station or place names, each in quotes}{; a landmark's name goes on the road next to its illustration}. No other text.
 The map fills the whole canvas edge to edge. No border, no frame, no mockup.
 ```
 
@@ -87,7 +87,8 @@ Use the image generation tool to create the image below and save it as <name>.pn
 EOF
 ```
 
-Run in the background (1–2 min), variants in parallel, one directory each. Never pass the samples or anyone else's picture to `-i`: the generator copies their subject, not just the style.
+Run in the background (1–2 min), variants in parallel, one directory each. End the prompt with "Draw it once; do not revise it." and take the picture only after the codex process has exited. Why: in the Xiguan test codex checked its own render, redrew it (a river became a lake) and overwrote the file; 4.5 minutes of fixes went into the wrong picture (12-12).
+Every edit prompt starts "Use the image generation tool to edit the attached image" and says "do not write code". Why: without it codex once drew the roads with its own C++. Never pass the samples or anyone else's picture to `-i`: the generator copies their subject, not just the style.
 
 ## Check
 
@@ -104,12 +105,17 @@ When it matters, draw 3 and let the user pick.
 
 A picture that looks fine whole still has small faults; Alex finds them, so find them first. Never hand over a picked picture without this pass.
 
-1. Run `python3 scripts/zoom_tiles.py <picture> <dir>` and open all six tiles at full size. Then zoom (`zoom_tiles.py <picture> <dir> x0,y0,x1,y1`) into every road junction, every road end and every label.
+1. Run `python3 ~/.claude/skills/flat-grain/scripts/zoom_tiles.py <picture> <dir>` (a new `<dir>` each run: tiles are always named `tile0…` and overwrite) and open all six tiles at full size. Then zoom (`zoom_tiles.py <picture> <dir> x0,y0,x1,y1`) into every road junction, every road end and every label.
 2. List every fault you see, with its place. What to look for:
    - 地图 roads: a sideways jog or step, a kink, a road that narrows or ends in a slanted cut, a short stub or a road that stops in empty space, a junction where the edges don't meet cleanly, a label gap wider on one side, a road that doesn't continue past its label.
    - Anything: stray specks or broken-off bits, a shape cut by a straight line, letters touching each other or an illustration.
-3. Fix only the faults; keep the picked picture.
+3. Fix only the faults; keep the picked picture. Order: first every image-tool edit (other faults, then the roads redraw), the code rebuild of the roads last. Why: an image-tool edit regenerates every pixel, so it would undo the code's exact roads.
    - 地图 roads: first ask the image tool to redraw only the roads (give it the picked picture as `-i`, list the roads by name, say "every road is one constant width, straight, runs off the canvas or ends exactly at another road, no stubs, no jogs, each label centred in a gap of equal width"). That fixes most of it. Then rebuild the roads by code so they are exact: measure the roads and labels on the picture, write a config like `references/roads-example.json`, run `python3 scripts/redraw_roads.py in.png config.json out.png`. It erases the drawn roads, draws straight ones of one width, cuts a square gap around each label, and puts back anything standing in front of a road (`in_front`, e.g. a chimney).
+     - `road_test` must catch this picture's road tint and the label letters; the example values only fit the ochre base. Measure them.
+     - Run each road through the centre of its label's letters: drawn labels usually sit 4–12 px off the road's line.
+     - A label gap cuts every road that crosses it, so no T-junction may sit inside one.
+     - It takes anything in the road colour for a road. A river in the same tint (a blue base with a pale blue river) gets erased: mask the river out before and paste it back after, or don't pick a blue base for a place with a river.
+     - `keep_boxes` are rectangles and protect only old pixels; split an illustration that touches a road into several boxes.
    - Other faults: an edit with the picked picture as `-i` that names only the fault and says "keep everything else exactly the same".
 4. Zoom again into every place you fixed and compare it with its neighbours: the colour and grain of a patch must match what is around it. Repeat until nothing on the list is left.
 - Why: the picked Shayuan map had jogs, a stub and a broken junction that only showed when Alex zoomed in (12-12). He wants this level kept on every picture.
