@@ -24,7 +24,7 @@ Copy the template and fill only the `{slots}`. Add no look words ("pale", "detai
 ## Words in the picture
 
 These modes need words: place names, labels, stickers. Put every word in the prompt in double quotes and end the list with "No other text."
-- Keep each label to 1–4 words. Place names in English, with Chinese only where the sample has it.
+- Keep each label to 1–4 words. Place names in English, with Chinese only where the sample has it. 地图 labels are English only, never English plus Chinese. Why: Alex had the Chinese taken off the Shayuan map (12-12).
 - After the render, read every word in the picture. Any misspelling or invented word → redraw.
 - Why: the 12-12 test drew every quoted word correctly, English and Chinese. Words the prompt didn't quote are where models invent gibberish.
 
