@@ -1,0 +1,24 @@
+{
+  "_note": "Sample: the Shayuan map (references/samples/map-shayuan.jpg, 1086x1448 px). All numbers are pixels of the render being fixed; measure them on that picture.",
+  "road_test": [222, 200, 140],
+  "base_test": [[185, 255], [110, 190], [0, 105]],
+  "keep_boxes": [[30, 85, 445, 210], [548, 140, 1086, 352], [60, 450, 400, 705], [590, 505, 1060, 752], [690, 1070, 1040, 1350]],
+  "road_width": 25.6,
+  "label_gap": 13,
+  "roads": {
+    "rongjing": [[468.9, -40], [661.5, 1488]],
+    "taikoo":   [[521.2, 375], [1126, 375]],
+    "middle":   [[-40, 794.5], [1126, 794.5]],
+    "station":  [[-40, 953.5], [594.2, 953.5]],
+    "gongye":   [[594.2, 954], [382.7, 1488]]
+  },
+  "labels": {
+    "Taikoo Cang":    {"road": "taikoo",   "box": [615, 350, 880, 402]},
+    "Guangda Garden": {"road": "middle",   "box": [90, 768, 395, 818]},
+    "Lefeng Plaza":   {"road": "middle",   "box": [712, 768, 965, 818]},
+    "Shayuan Sta.":   {"road": "station",  "box": [300, 928, 548, 978]},
+    "Rongjing Rd":    {"road": "rongjing", "box": [515, 455, 585, 705]},
+    "Gongye Ave N":   {"road": "gongye",   "box": [455, 1035, 590, 1300]}
+  },
+  "in_front": [{"box": [124, 939, 182, 975], "copy_from_dy": 50, "core_x": [131, 166]}]
+}

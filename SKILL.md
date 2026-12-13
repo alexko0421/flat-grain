@@ -99,3 +99,18 @@ Open the picture next to its mode's sample. Redraw if any of these is true:
 5. 包装: the box doesn't fill the frame, or the food isn't its own colour.
 
 When it matters, draw 3 and let the user pick.
+
+## Detail pass — after the user picks one
+
+A picture that looks fine whole still has small faults; Alex finds them, so find them first. Never hand over a picked picture without this pass.
+
+1. Run `python3 scripts/zoom_tiles.py <picture> <dir>` and open all six tiles at full size. Then zoom (`zoom_tiles.py <picture> <dir> x0,y0,x1,y1`) into every road junction, every road end and every label.
+2. List every fault you see, with its place. What to look for:
+   - 地图 roads: a sideways jog or step, a kink, a road that narrows or ends in a slanted cut, a short stub or a road that stops in empty space, a junction where the edges don't meet cleanly, a label gap wider on one side, a road that doesn't continue past its label.
+   - Anything: stray specks or broken-off bits, a shape cut by a straight line, letters touching each other or an illustration.
+3. Fix only the faults; keep the picked picture.
+   - 地图 roads: first ask the image tool to redraw only the roads (give it the picked picture as `-i`, list the roads by name, say "every road is one constant width, straight, runs off the canvas or ends exactly at another road, no stubs, no jogs, each label centred in a gap of equal width"). That fixes most of it. Then rebuild the roads by code so they are exact: measure the roads and labels on the picture, write a config like `references/roads-example.json`, run `python3 scripts/redraw_roads.py in.png config.json out.png`. It erases the drawn roads, draws straight ones of one width, cuts a square gap around each label, and puts back anything standing in front of a road (`in_front`, e.g. a chimney).
+   - Other faults: an edit with the picked picture as `-i` that names only the fault and says "keep everything else exactly the same".
+4. Zoom again into every place you fixed and compare it with its neighbours: the colour and grain of a patch must match what is around it. Repeat until nothing on the list is left.
+- Why: the picked Shayuan map had jogs, a stub and a broken junction that only showed when Alex zoomed in (12-12). He wants this level kept on every picture.
+- `references/samples/map-shayuan.jpg` is the result of this pass: compare its junctions with yours.
