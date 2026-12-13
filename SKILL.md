@@ -36,16 +36,18 @@ Prompts go in English.
 
 ```
 A flat illustrated pictorial map of {place, e.g. "Dongshankou, an old neighbourhood of Guangzhou, China"}, made like a mid-century modern city guide poster. Portrait, aspect ratio 3:4.
-One {base colour, e.g. "deep green base colour (#2F6B4F)" | "cobalt blue base colour (#2D5BA8)" | "ochre base colour (#E3B55F)"} fills the whole map. The street grid is drawn in a lighter tint of the same colour: straight roads at varied angles, crossing each other{, and one pale blue river running diagonally — only if the place has one}.
-Five small, simple, out-of-scale illustrations sit in the open spaces between the roads, each covering at most about a tenth of the map, so the roads and labels stay clearly visible: {five things from this place: one building, one vehicle, one food or drink, one person doing something, one local object}. People are flat shapes with minimal faces.
+One {base colour, e.g. "deep green base colour (#2F6B4F)" | "cobalt blue base colour (#2D5BA8)" | "ochre base colour (#E3B55F)"} fills the whole map. The street grid is drawn in a lighter tint of the same colour: a few wide straight roads at varied angles, crossing each other, with large calm open blocks between them{, and one pale blue river — only if the place has one}.
+Five small, simple, out-of-scale illustrations sit in the open blocks between the roads, each covering at most about a tenth of the map, with plenty of empty base colour around each one: {five things from this place, e.g. one building, one vehicle, one food or drink, one person doing something, one local object}. People are flat shapes with minimal faces.
 Flat colour shapes, no gradients, almost no outlines, only a few thin dark details. Limited palette: {base colour}, its lighter tint, {two accents, e.g. "terracotta red, mustard yellow"}, cream, dark navy.
 Fine risograph screen-print grain and speckle over the whole image.
-Text, hand-lettered in cream with rounded letters: the title "{PLACE IN CAPITALS}" in bold capitals with a thin underline at the top left; small map labels, each next to a small dot: {5 or 6 real street, station or place names, each in quotes}. No other text.
+Text, hand-lettered in cream with rounded letters: the title "{PLACE IN CAPITALS}" in bold capitals with a thin underline at the top left; Map labels are small and each is written along a road, inside the road itself, following its direction: the road line stops on both sides of the label so the words sit in a gap in the road, with a small dot just before the words. The labels: {5 or 6 real street, station or place names, each in quotes}{; a landmark's name goes on the road next to its illustration}. No other text.
 The map fills the whole canvas edge to edge. No border, no frame, no mockup.
 ```
 
 - Labels are real names from the place; the map's geometry is not real. If the picture will be used as a guide, say so to the user.
 - Why "a tenth of the map": the first render drew the villa and the banyan tree so big they covered the streets, and it read as a poster of things, not a map.
+- Never more than five illustrations, even when the user names more places: put the extra places on the map as labels only, and say which ones you left as words. Why: the Shayuan map with eight things and a dense street grid felt crowded; Alex wanted the calm of the Dongshankou map (12-12).
+- Labels sit in a gap inside the road, not beside it. Why: that is what makes the Dongshankou map read as a map; Alex asked for it by name.
 
 ### 剪纸
 
