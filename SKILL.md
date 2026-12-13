@@ -1,0 +1,99 @@
+---
+name: flat-grain
+description: A flat, printed-looking illustration style 「平面颗粒」 with three named modes — 地图 (an illustrated city map, like the Dongshankou one), 剪纸 (cut-paper objects with handwritten labels on kraft paper, like the yum cha sheet) and 包装 (food packed in a supermarket box with stickers, like the lychee box). Flat colour shapes, risograph grain, limited palette, and short words drawn into the picture. Use whenever the user asks for 插画地图, city map, 剪纸, 牛皮纸, 图鉴, 超市包装, 「地图嗰种」, 「牛皮纸嗰种」, 「超市盒嗰种」, 「平面颗粒」, or a picture in one of these looks. For painted gouache pictures (双皮奶, 饮茶枱, 海报) use gouache-grain instead. Covers making images only, not UI.
+---
+
+# 平面颗粒 flat-grain
+
+Three modes. Each is a sample image and the prompt that made it. A request changes only the `{slots}`.
+
+| Mode | Sample | Looks like |
+|---|---|---|
+| **地图** | `references/samples/map-dongshankou.jpg` | one base colour, a street grid in its lighter tint, a few small landmarks, hand-lettered place names |
+| **剪纸** | `references/samples/kraft-yumcha.jpg` | 5–7 flat cut-paper objects on kraft paper, each with a handwritten label |
+| **包装** | `references/samples/pack-lychee.jpg` | one food filling a supermarket box seen from above, four stickers on it |
+
+The user names a mode or its sample → use it. Otherwise pick the mode whose "looks like" fits the request and say in one line which you used. Never mix modes, and never mix this skill with gouache-grain in one picture.
+- Why: these three are flat shapes with printed grain; gouache-grain is painted brush strokes. Alex saw them as two different families (12-12).
+
+## Few rules, on purpose
+
+Copy the template and fill only the `{slots}`. Add no look words ("pale", "detailed", "cute"). When a render goes wrong, redraw it; don't add a rule.
+- Why: in gouache-grain every rule added to fix one render made other renders worse.
+
+## Words in the picture
+
+These modes need words: place names, labels, stickers. Put every word in the prompt in double quotes and end the list with "No other text."
+- Keep each label to 1–4 words. Place names in English, with Chinese only where the sample has it.
+- After the render, read every word in the picture. Any misspelling or invented word → redraw.
+- Why: the 12-12 test drew every quoted word correctly, English and Chinese. Words the prompt didn't quote are where models invent gibberish.
+
+## Templates
+
+Prompts go in English.
+
+### 地图
+
+```
+A flat illustrated pictorial map of {place, e.g. "Dongshankou, an old neighbourhood of Guangzhou, China"}, made like a mid-century modern city guide poster. Portrait, aspect ratio 3:4.
+One {base colour, e.g. "deep green base colour (#2F6B4F)" | "cobalt blue base colour (#2D5BA8)" | "ochre base colour (#E3B55F)"} fills the whole map. The street grid is drawn in a lighter tint of the same colour: straight roads at varied angles, crossing each other{, and one pale blue river running diagonally — only if the place has one}.
+Five small, simple, out-of-scale illustrations sit in the open spaces between the roads, each covering at most about a tenth of the map, so the roads and labels stay clearly visible: {five things from this place: one building, one vehicle, one food or drink, one person doing something, one local object}. People are flat shapes with minimal faces.
+Flat colour shapes, no gradients, almost no outlines, only a few thin dark details. Limited palette: {base colour}, its lighter tint, {two accents, e.g. "terracotta red, mustard yellow"}, cream, dark navy.
+Fine risograph screen-print grain and speckle over the whole image.
+Text, hand-lettered in cream with rounded letters: the title "{PLACE IN CAPITALS}" in bold capitals with a thin underline at the top left; small map labels, each next to a small dot: {5 or 6 real street, station or place names, each in quotes}. No other text.
+The map fills the whole canvas edge to edge. No border, no frame, no mockup.
+```
+
+- Labels are real names from the place; the map's geometry is not real. If the picture will be used as a guide, say so to the user.
+- Why "a tenth of the map": the first render drew the villa and the banyan tree so big they covered the streets, and it read as a poster of things, not a map.
+
+### 剪纸
+
+```
+A flat naive cut-paper illustration on kraft paper: a specimen sheet of {theme, e.g. "Cantonese yum cha things"}. Portrait, aspect ratio 3:4.
+Background: light brown recycled kraft paper with fibres and tiny specks, filling the whole canvas.
+{Five to seven} objects spread out with plenty of empty paper between them. Each is a flat silhouette as if cut from coloured paper with scissors: slightly wonky hand-cut edges, no shading, no gradients, no outlines; small inner details are separate flat cut shapes. The objects, each with its true shape: {each object with the shape that tells it apart, e.g. "three crescent-shaped shrimp dumplings, their thin translucent white skin pleated along one curved edge and showing pink shrimp inside"}.
+Palette: kraft brown background, off-white, dark coffee brown, terracotta, mustard yellow, one muted sage green.
+Hand-written labels in thin black pen, casual handwriting, beside each object, some of them curving: {one quoted label per object}. A big hand-written title "{TITLE}" in thin black single-line capitals at the top right. No other text.
+No border, no frame, no mockup.
+```
+
+- Describe the shape of any object that could be confused with a similar one.
+- Why: "shrimp dumplings" alone came out as round pleated buns, like xiaolongbao.
+
+### 包装
+
+```
+A textured flat illustration of {food, e.g. "fresh lychees"} packed in {a clear plastic clamshell box | a clear plastic tray | a pale cardboard crate}, seen from directly above. The box fills a tall portrait frame almost edge to edge, on cream paper. Aspect ratio 9:16.
+{About 20 / 6 / 3, as many as really fit} {food}, every one slightly different: {surface details, e.g. "bumpy red and pink skin painted with dry-brush texture and speckles; a few with short stems and green leaves"}; {one or two cut or peeled, showing the inside}.
+The box is pale blue-grey, with short white highlight strokes along its edges and ridges.
+Stickers on the box: a cream origin label at the top left reading "{ORIGIN 产地}" with a tiny drawing of {its landscape}; a round stamp at the top right reading "{当季 FRESH}"; a price tag with a barcode at the bottom right reading "{¥xx.xx}"; a round navy seal at the bottom left reading "{PREMIUM QUALITY}". No other text.
+Risograph screen-print texture: grainy speckles and dry-brush flecks over the whole image; flat colour shapes with painterly texture. Limited palette: {the food's own colours}, pale blue-grey, cream, a little navy.
+No border, no frame, no mockup.
+```
+
+- The origin is where the food really comes from (增城荔枝, 从化荔枝, 斗门白蕉海鲈).
+
+## Render
+
+If you have an image generation tool yourself (for example inside Codex), call it with the filled prompt. Otherwise:
+
+```bash
+cd <output dir> && codex exec --skip-git-repo-check -s workspace-write -c model_reasoning_effort=low - <<'EOF'
+Use the image generation tool to create the image below and save it as <name>.png in the current directory.
+<filled prompt>
+EOF
+```
+
+Run in the background (1–2 min), variants in parallel, one directory each. Never pass the samples or anyone else's picture to `-i`: the generator copies their subject, not just the style.
+
+## Check
+
+Open the picture next to its mode's sample. Redraw if any of these is true:
+1. A word is misspelled, or there is a word the prompt didn't quote.
+2. Something is shaded with a gradient, or has a heavy outline.
+3. 地图: the landmarks hide the roads, or the map has more than one base colour.
+4. 剪纸: an object has the wrong shape for what its label says.
+5. 包装: the box doesn't fill the frame, or the food isn't its own colour.
+
+When it matters, draw 3 and let the user pick.
